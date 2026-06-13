@@ -10,6 +10,7 @@ class Sender:
         load_dotenv()
 
         firefox_options = Options()
+        firefox_options.add_argument('--headless') 
         firefox_options.add_argument("--profile")
         firefox_options.add_argument(os.getenv('BROWSER_PROFILE'))
 
