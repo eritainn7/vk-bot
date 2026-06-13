@@ -42,3 +42,6 @@ class Sender:
 
         send_msg_btn = self.driver.find_element("css selector", os.getenv('SEND_MSG_BTN'))
         send_msg_btn.click()
+
+    def getDriver(self):
+        return self.driver
