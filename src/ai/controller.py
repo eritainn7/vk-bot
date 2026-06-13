@@ -15,10 +15,10 @@ class AIController:
         self.SEND_AI_MSG_BTN = os.getenv('SEND_AI_MSG_BTN')
         self.AI_LAST_ANSWER = os.getenv('AI_LAST_ANSWER')
 
-    def inputTextMessage(self, text: str):
+    def inputTextMessage(self, text: str) -> str:
         self.driver.get(self.AI)
 
-        input_msg = WebDriverWait(self.driver, 10).until(
+        input_msg = WebDriverWait(self.driver, 30).until(
             EC.element_to_be_clickable((By.TAG_NAME, self.INPUT_MSG))
         )
         input_msg.send_keys(text)
@@ -30,4 +30,4 @@ class AIController:
             EC.presence_of_all_elements_located((By.CSS_SELECTOR, self.AI_LAST_ANSWER))
         )
         last_answer = list_text_blocks[-1]
-        print(last_answer.text)
+        return last_answer.text
